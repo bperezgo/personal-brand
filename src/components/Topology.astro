@@ -1,0 +1,100 @@
+---
+interface Props {
+  density?: number;
+  animated?: boolean;
+  width?: number;
+  height?: number;
+}
+
+const { density = 1, animated = true, width = 1400, height = 900 } = Astro.props;
+
+const cols = Math.round(10 * density);
+const rows = Math.round(6 * density);
+const cellW = width / cols;
+const cellH = height / rows;
+
+type Node = { id: number; x: number; y: number; r: number; accent: boolean };
+const nodes: Node[] = [];
+let i = 0;
+for (let y = 0; y < rows; y++) {
+  for (let x = 0; x < cols; x++) {
+    const seed = (x * 13 + y * 31) % 97;
+    const jx = ((seed * 7) % 40) - 20;
+    const jy = ((seed * 11) % 40) - 20;
+    const cx = x * cellW + cellW / 2 + jx;
+    const cy = y * cellH + cellH / 2 + jy;
+    const accent = seed % 13 === 0;
+    const r = accent ? 2.4 : 1.2;
+    nodes.push({ id: i++, x: cx, y: cy, r, accent });
+  }
+}
+
+type Edge = { a: number; b: number; op: number };
+const edges: Edge[] = [];
+const maxD = Math.min(cellW, cellH) * 1.6;
+for (let a = 0; a < nodes.length; a++) {
+  for (let b = a + 1; b < nodes.length; b++) {
+    const dx = nodes[a].x - nodes[b].x;
+    const dy = nodes[a].y - nodes[b].y;
+    const d = Math.sqrt(dx * dx + dy * dy);
+    if (d < maxD) {
+      const op = 1 - d / maxD;
+      edges.push({ a, b, op: op * 0.35 });
+    }
+  }
+}
+
+const mask = "radial-gradient(ellipse 80% 65% at 50% 45%, #000 25%, transparent 80%)";
+---
+
+<div class="topology-wrap">
+  <svg
+    width={width}
+    height={height}
+    viewBox={`0 0 ${width} ${height}`}
+    preserveAspectRatio="xMidYMid slice"
+    style={`position:absolute;inset:0;width:100%;height:100%;mask-image:${mask};-webkit-mask-image:${mask};`}
+  >
+    <g stroke="rgba(255,255,255,0.18)" stroke-width="0.6" fill="none">
+      {
+        edges.map((e) => (
+          <line
+            x1={nodes[e.a].x}
+            y1={nodes[e.a].y}
+            x2={nodes[e.b].x}
+            y2={nodes[e.b].y}
+            opacity={e.op}
+          />
+        ))
+      }
+    </g>
+    <g>
+      {
+        nodes.map((n) => (
+          <circle
+            cx={n.x}
+            cy={n.y}
+            r={n.r}
+            fill={n.accent ? "var(--accent)" : "rgba(255,255,255,0.45)"}
+          >
+            {animated && n.accent && (
+              <animate
+                attributeName="opacity"
+                values="0.4;1;0.4"
+                dur={`${2 + (n.id % 5) * 0.3}s`}
+                repeatCount="indefinite"
+              />
+            )}
+          </circle>
+        ))
+      }
+    </g>
+  </svg>
+</div>
+
+<style>
+  .topology-wrap {
+    position: absolute;
+    inset: 0;
+  }
+</style>

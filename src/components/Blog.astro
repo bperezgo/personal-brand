@@ -1,0 +1,26 @@
+---
+import { POSTS } from "../data/posts";
+---
+
+<section id="blog">
+  <div class="section-label">
+    <span class="num">04</span><span>Writing</span><span class="line"></span>
+  </div>
+  <h2 class="section-title">Notes from the wire.</h2>
+
+  <div class="blog-list" style="margin-top: 40px;">
+    {
+      POSTS.map((p) => (
+        <a href="#" class="blog-row">
+          <span class="blog-date">{p.date}</span>
+          <div class="blog-title">
+            {p.title}
+            <span class="read">{p.read}</span>
+          </div>
+          <span class="blog-cat">{p.cat}</span>
+          <span class="blog-arrow">→</span>
+        </a>
+      ))
+    }
+  </div>
+</section>

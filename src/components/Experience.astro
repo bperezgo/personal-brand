@@ -1,0 +1,36 @@
+---
+import Badge from "./Badge.astro";
+import { EXPERIENCE } from "../data/experience";
+---
+
+<section id="experience">
+  <div class="section-label">
+    <span class="num">02</span><span>Experience</span><span class="line"></span>
+  </div>
+  <h2 class="section-title">Where I've shipped.</h2>
+
+  <div class="timeline" style="margin-top: 48px;">
+    {
+      EXPERIENCE.map((e) => (
+        <div class="exp-card">
+          <div class="exp-when">
+            {e.when}
+            <span class="dur">{e.duration}</span>
+          </div>
+          <div class="exp-body">
+            <div class="exp-head">
+              <span class="co">{e.company}</span>
+              <span class="role">{e.role}</span>
+              <span class="ind">{e.industry}</span>
+            </div>
+            <p class="exp-achievement" set:html={e.achievement} />
+            <div class="exp-stack">
+              {e.stack.map((s) => <Badge label={s} />)}
+            </div>
+          </div>
+          <span class="exp-arrow">read more →</span>
+        </div>
+      ))
+    }
+  </div>
+</section>

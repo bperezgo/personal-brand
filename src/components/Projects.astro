@@ -1,0 +1,35 @@
+---
+import Badge from "./Badge.astro";
+import { PROJECTS } from "../data/projects";
+---
+
+<section id="projects">
+  <div class="section-label">
+    <span class="num">03</span><span>Projects</span><span class="line"></span>
+  </div>
+  <h2 class="section-title">Things I've built — and a few I'm building.</h2>
+
+  <div class="proj-grid" style="margin-top: 40px;">
+    {
+      PROJECTS.map((p) => (
+        <div class={`proj-card ${p.status === "soon" ? "soon" : ""}`}>
+          <div class="proj-head">
+            <span>{p.tag}</span>
+            <span class={`status ${p.status === "beta" ? "beta" : p.status === "soon" ? "soon" : ""}`}>
+              <span class="dot" />
+              {p.status === "live" ? "live" : p.status === "beta" ? "beta" : "coming soon"}
+            </span>
+          </div>
+          <h3 class="proj-name">/{p.name}</h3>
+          <p class="proj-desc">{p.desc}</p>
+          <div class="proj-stack">
+            {p.stack.map((s) => <Badge label={s} />)}
+          </div>
+          <a href={p.href} class="proj-view">
+            {p.status === "soon" ? "notify me" : "view project"} <span class="arrow">↗</span>
+          </a>
+        </div>
+      ))
+    }
+  </div>
+</section>
