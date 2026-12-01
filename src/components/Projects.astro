@@ -1,13 +1,20 @@
 ---
 import Badge from "./Badge.astro";
-import { PROJECTS } from "../data/projects";
+import { PROJECTS, type ProjectStatus } from "../data/projects";
+
+const STATUS_LABEL: Record<ProjectStatus, string> = {
+  live: "live",
+  beta: "beta",
+  building: "in progress",
+  soon: "coming soon",
+};
 ---
 
 <section id="projects">
   <div class="section-label">
     <span class="num">03</span><span>Projects</span><span class="line"></span>
   </div>
-  <h2 class="section-title">Things I've built — and a few I'm building.</h2>
+  <h2 class="section-title">Things I've built — and one I'm building.</h2>
 
   <div class="proj-grid" style="margin-top: 40px;">
     {
@@ -15,9 +22,9 @@ import { PROJECTS } from "../data/projects";
         <div class={`proj-card ${p.status === "soon" ? "soon" : ""}`}>
           <div class="proj-head">
             <span>{p.tag}</span>
-            <span class={`status ${p.status === "beta" ? "beta" : p.status === "soon" ? "soon" : ""}`}>
+            <span class={`status ${p.status === "live" ? "" : p.status}`}>
               <span class="dot" />
-              {p.status === "live" ? "live" : p.status === "beta" ? "beta" : "coming soon"}
+              {STATUS_LABEL[p.status]}
             </span>
           </div>
           <h3 class="proj-name">/{p.name}</h3>
@@ -25,9 +32,13 @@ import { PROJECTS } from "../data/projects";
           <div class="proj-stack">
             {p.stack.map((s) => <Badge label={s} />)}
           </div>
-          <a href={p.href} class="proj-view">
-            {p.status === "soon" ? "notify me" : "view project"} <span class="arrow">↗</span>
-          </a>
+          {p.href ? (
+            <a href={p.href} class="proj-view" target="_blank" rel="noopener">
+              {p.linkLabel ?? "view project"} <span class="arrow">↗</span>
+            </a>
+          ) : (
+            <span class="proj-view">shipping soon</span>
+          )}
         </div>
       ))
     }

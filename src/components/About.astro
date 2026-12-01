@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import portrait from "../assets/bryan-portrait.jpg";
 ---
 
 <section id="about">
@@ -12,9 +14,17 @@
       <span class="ph-corner tr"></span>
       <span class="ph-corner bl"></span>
       <span class="ph-corner br"></span>
-      <span class="ph-label">[ portrait · 4:5 ]</span>
+      <Image
+        src={portrait}
+        alt="Bryan S. Pérez smiling on a rooftop terrace overlooking Mexico City's Paseo de la Reforma"
+        widths={[400, 640, 1000]}
+        sizes="(max-width: 900px) 100vw, 480px"
+        class="ph-img"
+        loading="eager"
+      />
+      <span class="ph-wash" aria-hidden="true"></span>
       <div class="ph-meta">
-        <span>BSP_001.RAW</span>
+        <span>BSP_001 · CDMX</span>
         <span>2026</span>
       </div>
     </div>
